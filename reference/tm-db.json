@@ -1,0 +1,1236 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "TMDb"
+  },
+  "servers": [
+    {
+      "url": "https://api.themoviedb.org/3"
+    }
+  ],
+  "tags": [],
+  "paths": {
+    "/movie/{movie_id}": {
+      "get": {
+        "description": "Retrieves details for a specified movie",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "OK": {
+                    "summary": "OK",
+                    "value": {
+                      "adult": false,
+                      "backdrop_path": "/ufpeVEM64uZHPpzzeiDNIAdaeOD.jpg",
+                      "belongs_to_collection": {
+                        "id": 448150,
+                        "name": "Deadpool Collection",
+                        "poster_path": "/30c5jO7YEXuF8KiWXLg9m28GWDA.jpg",
+                        "backdrop_path": "/dTq7mGyAR5eAydR532feWfjJjzm.jpg"
+                      },
+                      "budget": 200000000,
+                      "genres": [
+                        {
+                          "id": 28,
+                          "name": "Action"
+                        },
+                        {
+                          "id": 35,
+                          "name": "Comedy"
+                        },
+                        {
+                          "id": 878,
+                          "name": "Science Fiction"
+                        }
+                      ],
+                      "homepage": "https://www.marvel.com/movies/deadpool-and-wolverine",
+                      "id": 533535,
+                      "imdb_id": "tt6263850",
+                      "origin_country": [
+                        "US"
+                      ],
+                      "original_language": "en",
+                      "original_title": "Deadpool & Wolverine",
+                      "overview": "A listless Wade Wilson toils away in civilian life with his days as the morally flexible mercenary, Deadpool, behind him. But when his homeworld faces an existential threat, Wade must reluctantly suit-up again with an even more reluctant Wolverine.",
+                      "popularity": 35.101,
+                      "poster_path": "/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+                      "production_companies": [
+                        {
+                          "id": 420,
+                          "logo_path": "/hUzeosd33nzE5MCNsZxCGEKTXaQ.png",
+                          "name": "Marvel Studios",
+                          "origin_country": "US"
+                        },
+                        {
+                          "id": 104228,
+                          "logo_path": "/hx0C1XcSxGgat8N62GpxoJGTkCk.png",
+                          "name": "Maximum Effort",
+                          "origin_country": "US"
+                        },
+                        {
+                          "id": 2575,
+                          "logo_path": "/9YJrHYlcfHtwtulkFMAies3aFEl.png",
+                          "name": "21 Laps Entertainment",
+                          "origin_country": "US"
+                        },
+                        {
+                          "id": 127928,
+                          "logo_path": "/h0rjX5vjW5r8yEnUBStFarjcLT4.png",
+                          "name": "20th Century Studios",
+                          "origin_country": "US"
+                        },
+                        {
+                          "id": 176762,
+                          "logo_path": null,
+                          "name": "Kevin Feige Productions",
+                          "origin_country": "US"
+                        },
+                        {
+                          "id": 22213,
+                          "logo_path": "/qx9K6bFWJupwde0xQDwOvXkOaL8.png",
+                          "name": "TSG Entertainment",
+                          "origin_country": "US"
+                        }
+                      ],
+                      "production_countries": [
+                        {
+                          "iso_3166_1": "US",
+                          "name": "United States of America"
+                        }
+                      ],
+                      "release_date": "2024-07-24",
+                      "revenue": 1338073645,
+                      "runtime": 128,
+                      "softcore": false,
+                      "spoken_languages": [
+                        {
+                          "english_name": "English",
+                          "iso_639_1": "en",
+                          "name": "English"
+                        }
+                      ],
+                      "status": "Released",
+                      "tagline": "Come together.",
+                      "title": "Deadpool & Wolverine",
+                      "video": false,
+                      "vote_average": 7.558,
+                      "vote_count": 8535
+                    }
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "adult": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true,
+                      "description": "Identifies if the movie contains explicit adult content."
+                    },
+                    "backdrop_path": {
+                      "type": "string",
+                      "example": "/ufpeVEM64uZHPpzzeiDNIAdaeOD.jpg",
+                      "description": "Returns a partial path that must be appended to the base TMDb URL."
+                    },
+                    "belongs_to_collection": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 448150,
+                          "default": 0
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Deadpool Collection"
+                        },
+                        "poster_path": {
+                          "type": "string",
+                          "example": "/30c5jO7YEXuF8KiWXLg9m28GWDA.jpg"
+                        },
+                        "backdrop_path": {
+                          "type": "string",
+                          "example": "/dTq7mGyAR5eAydR532feWfjJjzm.jpg"
+                        }
+                      }
+                    },
+                    "budget": {
+                      "type": "integer",
+                      "example": 200000000,
+                      "default": 0,
+                      "description": "Listed in US Dollars."
+                    },
+                    "genres": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 28,
+                            "default": 0,
+                            "description": "The unique ID of the genre."
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Action"
+                          }
+                        }
+                      },
+                      "description": "An array of genre IDs and their corresponding names assigned to the movie."
+                    },
+                    "homepage": {
+                      "type": "string",
+                      "example": "https://www.marvel.com/movies/deadpool-and-wolverine"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 533535,
+                      "default": 0,
+                      "description": "The unique ID for the movie."
+                    },
+                    "imdb_id": {
+                      "type": "string",
+                      "example": "tt6263850",
+                      "description": "The unique ID for the movie on IMDB. Follows IMDB formatting \"tt\" followed by digits."
+                    },
+                    "origin_country": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "US"
+                      }
+                    },
+                    "original_language": {
+                      "type": "string",
+                      "example": "en"
+                    },
+                    "original_title": {
+                      "type": "string",
+                      "example": "Deadpool & Wolverine"
+                    },
+                    "overview": {
+                      "type": "string",
+                      "example": "A listless Wade Wilson toils away in civilian life with his days as the morally flexible mercenary, Deadpool, behind him. But when his homeworld faces an existential threat, Wade must reluctantly suit-up again with an even more reluctant Wolverine."
+                    },
+                    "popularity": {
+                      "type": "number",
+                      "example": 35.101,
+                      "default": 0
+                    },
+                    "poster_path": {
+                      "type": "string",
+                      "example": "/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+                      "description": "Returns a partial path that must be appended to the base TMDb URL."
+                    },
+                    "production_companies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 420,
+                            "default": 0
+                          },
+                          "logo_path": {
+                            "type": "string",
+                            "example": "/hUzeosd33nzE5MCNsZxCGEKTXaQ.png"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Marvel Studios"
+                          },
+                          "origin_country": {
+                            "type": "string",
+                            "example": "US"
+                          }
+                        }
+                      }
+                    },
+                    "production_countries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "iso_3166_1": {
+                            "type": "string",
+                            "example": "US"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "United States of America"
+                          }
+                        }
+                      }
+                    },
+                    "release_date": {
+                      "type": "string",
+                      "example": "2024-07-24"
+                    },
+                    "revenue": {
+                      "type": "integer",
+                      "example": 1338073645,
+                      "default": 0,
+                      "description": "Listed in US Dollars."
+                    },
+                    "runtime": {
+                      "type": "integer",
+                      "example": 128,
+                      "default": 0,
+                      "description": "Listed in minutes."
+                    },
+                    "softcore": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": "",
+                      "description": "Identifies if the movie contains adult content, but is not explicit."
+                    },
+                    "spoken_languages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "english_name": {
+                            "type": "string",
+                            "example": "English"
+                          },
+                          "iso_639_1": {
+                            "type": "string",
+                            "example": "en"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "English"
+                          }
+                        }
+                      }
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "Released",
+                      "description": "Used to indicate which stage of production a movie is in. Available values include: Rumored, Planned, In Production, Post Production, Released, and Canceled."
+                    },
+                    "tagline": {
+                      "type": "string",
+                      "example": "Come together."
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Deadpool & Wolverine"
+                    },
+                    "video": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true,
+                      "description": "Differentiates types of content that aren't regular movies"
+                    },
+                    "vote_average": {
+                      "type": "number",
+                      "example": 7.558,
+                      "default": 0
+                    },
+                    "vote_count": {
+                      "type": "integer",
+                      "example": 8535,
+                      "default": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "integer",
+                      "example": 7,
+                      "default": 0,
+                      "description": "The TMDb code corresponding to the error."
+                    },
+                    "status_message": {
+                      "type": "string",
+                      "example": "Invalid API key: You must be granted a valid key.",
+                      "description": "The message explaining the error."
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    }
+                  }
+                },
+                "examples": {
+                  "Unauthorized": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "status_code": 7,
+                      "status_message": "Invalid API key: You must be granted a valid key.",
+                      "success": false
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    },
+                    "status_code": {
+                      "type": "integer",
+                      "example": 6,
+                      "default": 0,
+                      "description": "The TMDb cod corresponding to the error."
+                    },
+                    "status_message": {
+                      "type": "string",
+                      "example": "Invalid id: The pre-requisite id is invalid or not found.",
+                      "description": "The message explaining the error."
+                    }
+                  }
+                },
+                "examples": {
+                  "Not Found": {
+                    "summary": "Not Found",
+                    "value": {
+                      "success": false,
+                      "status_code": 6,
+                      "status_message": "Invalid id: The pre-requisite id is invalid or not found."
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "movie_id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true,
+            "description": "The unique ID for the movie"
+          },
+          {
+            "in": "query",
+            "name": "append_to_response",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Allows additional sub requests to be added to the top level request. Multiple requests can be added, comma separating the values, and each request is appended to the response as a new JSON object."
+          },
+          {
+            "in": "query",
+            "name": "language",
+            "schema": {
+              "type": "string",
+              "default": "en-US"
+            }
+          }
+        ],
+        "operationId": "get_movie-movie-id",
+        "summary": "Get details for a movie",
+        "x-readme": {
+          "code-samples": [
+            {
+              "code": "curl --request GET \\\n\t--url 'https://api.themoviedb.org/3/movie/533535'\n\t--header 'Authorization: Bearer <your_access_token>'\n\t--header 'accept: application/json'",
+              "language": "shell",
+              "name": ""
+            }
+          ],
+          "samples-languages": [
+            "shell"
+          ]
+        }
+      }
+    },
+    "/movie/{movie_id}/credits": {
+      "get": {
+        "description": "Retrieves cast and crew details for a specified movie.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "OK": {
+                    "summary": "OK",
+                    "value": {
+                      "id": 533535,
+                      "cast": [
+                        {
+                          "adult": false,
+                          "gender": 2,
+                          "id": 10859,
+                          "known_for_department": "Acting",
+                          "name": "Ryan Reynolds",
+                          "original_name": "Ryan Reynolds",
+                          "popularity": 6.7457,
+                          "profile_path": "/trzgptffGvAlAT6MEu01fz47cLW.jpg",
+                          "cast_id": 252,
+                          "character": "Wade Wilson / Deadpool / Nicepool",
+                          "credit_id": "66a0eeb7fadd7c4c9c38207f",
+                          "order": 0
+                        },
+                        {
+                          "adult": false,
+                          "gender": 2,
+                          "id": 6968,
+                          "known_for_department": "Acting",
+                          "name": "Hugh Jackman",
+                          "original_name": "Hugh Jackman",
+                          "popularity": 6.1943,
+                          "profile_path": "/oX6CpXmnXCHLyqsa4NEed1DZAKx.jpg",
+                          "cast_id": 253,
+                          "character": "Logan / Wolverine",
+                          "credit_id": "66a0eef54192f70fea09dc90",
+                          "order": 1
+                        }
+                      ],
+                      "crew": [
+                        {
+                          "adult": false,
+                          "gender": 2,
+                          "id": 17825,
+                          "known_for_department": "Directing",
+                          "name": "Shawn Levy",
+                          "original_name": "Shawn Levy",
+                          "popularity": 3.0364,
+                          "profile_path": "/uZ40wDFzxPmzROJl9KxPgEGv9ME.jpg",
+                          "credit_id": "622bc4c8a579f9006f1f0a6d",
+                          "department": "Directing",
+                          "job": "Director"
+                        },
+                        {
+                          "adult": false,
+                          "gender": 2,
+                          "id": 7932,
+                          "known_for_department": "Writing",
+                          "name": "Rhett Reese",
+                          "original_name": "Rhett Reese",
+                          "popularity": 1.6574,
+                          "profile_path": "/qmllR1OPT0wG0gGBrGF0bvgY2wZ.jpg",
+                          "credit_id": "622be2de9a358d0071934f94",
+                          "department": "Writing",
+                          "job": "Writer"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 533535,
+                      "default": 0,
+                      "description": "The unique ID of the movie."
+                    },
+                    "cast": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "adult": {
+                            "type": "boolean",
+                            "example": false,
+                            "default": "true",
+                            "description": "Used to indicate if an actor is credited in explicit adult content."
+                          },
+                          "gender": {
+                            "type": "integer",
+                            "example": 2,
+                            "default": "0",
+                            "description": "Possible values include: 0 (not specified); 1 (female); 2 (male); 3 (non-binary)."
+                          },
+                          "id": {
+                            "type": "integer",
+                            "example": 10859,
+                            "default": "0",
+                            "description": "The unique ID for the cast member."
+                          },
+                          "known_for_department": {
+                            "type": "string",
+                            "example": "Acting",
+                            "description": "The primary field for which the person is known for working in."
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Ryan Reynolds"
+                          },
+                          "original_name": {
+                            "type": "string",
+                            "example": "Ryan Reynolds"
+                          },
+                          "popularity": {
+                            "type": "number",
+                            "example": 6.7457,
+                            "default": "0"
+                          },
+                          "profile_path": {
+                            "type": "string",
+                            "example": "/trzgptffGvAlAT6MEu01fz47cLW.jpg",
+                            "description": "Returns a partial path that must be appended to the base TMDb URL."
+                          },
+                          "cast_id": {
+                            "type": "integer",
+                            "example": 252,
+                            "default": "0",
+                            "description": "Can be used to reference when an actor has more than one unique role in a film."
+                          },
+                          "character": {
+                            "type": "string",
+                            "example": "Wade Wilson / Deadpool / Nicepool"
+                          },
+                          "credit_id": {
+                            "type": "string",
+                            "example": "66a0eeb7fadd7c4c9c38207f",
+                            "description": "Alphanumeric ID that can be used to reference when an actor has more than one unique role in a film."
+                          },
+                          "order": {
+                            "type": "integer",
+                            "example": 0,
+                            "default": "0",
+                            "description": "Lists the prominence of the role, starting with the most prominent."
+                          }
+                        }
+                      }
+                    },
+                    "crew": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "adult": {
+                            "type": "boolean",
+                            "example": false,
+                            "default": true,
+                            "description": "Used to indicate if a crew member is credited in explicit adult content."
+                          },
+                          "gender": {
+                            "type": "integer",
+                            "example": 2,
+                            "default": 0,
+                            "description": "Possible values include: 0 (not specified); 1 (female); 2 (male); 3 (non-binary)."
+                          },
+                          "id": {
+                            "type": "integer",
+                            "example": 17825,
+                            "default": 0,
+                            "description": "The unique ID for the crew member."
+                          },
+                          "known_for_department": {
+                            "type": "string",
+                            "example": "Directing",
+                            "description": "The primary field for which the person is known for working in."
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Shawn Levy"
+                          },
+                          "original_name": {
+                            "type": "string",
+                            "example": "Shawn Levy"
+                          },
+                          "popularity": {
+                            "type": "number",
+                            "example": 3.0364,
+                            "default": 0
+                          },
+                          "profile_path": {
+                            "type": "string",
+                            "example": "/uZ40wDFzxPmzROJl9KxPgEGv9ME.jpg",
+                            "description": "Returns a partial path that must be appended to the base TMDb URL."
+                          },
+                          "credit_id": {
+                            "type": "string",
+                            "example": "622bc4c8a579f9006f1f0a6d",
+                            "description": "Alphanumeric ID that can be used to reference when a crew member has more than one unique role in a film."
+                          },
+                          "department": {
+                            "type": "string",
+                            "example": "Directing",
+                            "description": "The production department to which the crew member's job is assigned."
+                          },
+                          "job": {
+                            "type": "string",
+                            "example": "Director",
+                            "description": "The specific job the crew member is credited for in the movie."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "integer",
+                      "example": 7,
+                      "default": 0,
+                      "description": "The TMDb code corresponding to the error."
+                    },
+                    "status_message": {
+                      "type": "string",
+                      "example": "Invalid API key: You must be granted a valid key.",
+                      "description": "The message explaining the error."
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    }
+                  }
+                },
+                "examples": {
+                  "Unauthorized": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "status_code": 7,
+                      "status_message": "Invalid API key: You must be granted a valid key.",
+                      "success": false
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    },
+                    "status_code": {
+                      "type": "integer",
+                      "example": 6,
+                      "default": 0,
+                      "description": "The TMDb code corresponding to the error."
+                    },
+                    "status_message": {
+                      "type": "string",
+                      "example": "Invalid id: The pre-requisite id is invalid or not found.",
+                      "description": "The message explaining the error."
+                    }
+                  }
+                },
+                "examples": {
+                  "Unprocessable Entity": {
+                    "summary": "Unprocessable Entity",
+                    "value": {
+                      "success": false,
+                      "status_code": 6,
+                      "status_message": "Invalid id: The pre-requisite id is invalid or not found."
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "movie_id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true,
+            "description": "The unique ID of the movie"
+          },
+          {
+            "in": "query",
+            "name": "language",
+            "schema": {
+              "type": "string",
+              "default": "en-US"
+            },
+            "description": ""
+          }
+        ],
+        "operationId": "get_movie-movie-id-credits",
+        "summary": "Get credits for a movie",
+        "x-readme": {
+          "code-samples": [
+            {
+              "code": "curl --request GET \\\n\t--url 'https://api.themoviedb.org/3/movie/533535/credits'\n\t--header 'Authorization: Bearer <your_access_token>'\n\t--header 'accept: application/json'",
+              "language": "shell",
+              "name": ""
+            }
+          ],
+          "samples-languages": [
+            "shell"
+          ]
+        }
+      }
+    },
+    "/search/movie": {
+      "get": {
+        "description": "Allows the user to search for a movie by title",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "OK": {
+                    "summary": "OK",
+                    "value": {
+                      "page": 1,
+                      "results": [
+                        {
+                          "adult": false,
+                          "backdrop_path": "/ufpeVEM64uZHPpzzeiDNIAdaeOD.jpg",
+                          "genre_ids": [
+                            28,
+                            35,
+                            878
+                          ],
+                          "id": 533535,
+                          "title": "Deadpool & Wolverine",
+                          "original_language": "en",
+                          "original_title": "Deadpool & Wolverine",
+                          "overview": "A listless Wade Wilson toils away in civilian life with his days as the morally flexible mercenary, Deadpool, behind him. But when his homeworld faces an existential threat, Wade must reluctantly suit-up again with an even more reluctant Wolverine.",
+                          "popularity": 34.9114,
+                          "poster_path": "/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+                          "release_date": "2024-07-24",
+                          "softcore": false,
+                          "video": false,
+                          "vote_average": 7.558,
+                          "vote_count": 8534
+                        },
+                        {
+                          "adult": false,
+                          "backdrop_path": "/en971MEXui9diirXlogOrPKmsEn.jpg",
+                          "genre_ids": [
+                            28,
+                            12,
+                            35
+                          ],
+                          "id": 293660,
+                          "title": "Deadpool",
+                          "original_language": "en",
+                          "original_title": "Deadpool",
+                          "overview": "The origin story of former Special Forces operative turned mercenary Wade Wilson, who, after being subjected to a rogue experiment that leaves him with accelerated healing powers, adopts the alter ego Deadpool. Armed with his new abilities and a dark, twisted sense of humor, Deadpool hunts down the man who nearly destroyed his life.",
+                          "popularity": 17.7392,
+                          "poster_path": "/3E53WEZJqP6aM84D8CckXx4pIHw.jpg",
+                          "release_date": "2016-02-09",
+                          "softcore": false,
+                          "video": false,
+                          "vote_average": 7.623,
+                          "vote_count": 32632
+                        },
+                        {
+                          "adult": false,
+                          "backdrop_path": "/3P52oz9HPQWxcwHOwxtyrVV1LKi.jpg",
+                          "genre_ids": [
+                            28,
+                            35,
+                            12
+                          ],
+                          "id": 383498,
+                          "title": "Deadpool 2",
+                          "original_language": "en",
+                          "original_title": "Deadpool 2",
+                          "overview": "Wisecracking mercenary Deadpool battles the evil and powerful Cable and other bad guys to save a boy's life.",
+                          "popularity": 13.1119,
+                          "poster_path": "/to0spRl1CMDvyUbOnbb4fTk3VAd.jpg",
+                          "release_date": "2018-05-15",
+                          "softcore": false,
+                          "video": false,
+                          "vote_average": 7.49,
+                          "vote_count": 19139
+                        },
+                        {
+                          "adult": false,
+                          "backdrop_path": "/5ZSwZPKgcTJJwhxjbOHeoBTVaKh.jpg",
+                          "genre_ids": [
+                            35,
+                            28,
+                            12,
+                            878
+                          ],
+                          "id": 567604,
+                          "title": "Once Upon a Deadpool",
+                          "original_language": "en",
+                          "original_title": "Once Upon a Deadpool",
+                          "overview": "A kidnapped Fred Savage is forced to endure Deadpool's PG-13 rendition of Deadpool 2, as a Princess Bride-esque story that's full of magic, wonder, and zero Fs.",
+                          "popularity": 4.3547,
+                          "poster_path": "/w6Jk8BHohhoKBUcxGeSyDQGWGWc.jpg",
+                          "release_date": "2018-12-11",
+                          "softcore": false,
+                          "video": false,
+                          "vote_average": 7.103,
+                          "vote_count": 840
+                        },
+                        {
+                          "adult": false,
+                          "backdrop_path": "/sUELHitVw5U0tOJg0x34wY7eTuh.jpg",
+                          "genre_ids": [
+                            28,
+                            35,
+                            80
+                          ],
+                          "id": 558144,
+                          "title": "Deadpool: No Good Deed",
+                          "original_language": "en",
+                          "original_title": "Deadpool: No Good Deed",
+                          "overview": "Deadpool sees an opportunity to save the day, but it doesn't go entirely as planned.",
+                          "popularity": 1.4728,
+                          "poster_path": "/wlKU9yB0Q8nfPMakBcSBT0JGS7.jpg",
+                          "release_date": "2017-03-03",
+                          "softcore": false,
+                          "video": false,
+                          "vote_average": 7.2,
+                          "vote_count": 539
+                        },
+                        {
+                          "adult": false,
+                          "backdrop_path": null,
+                          "genre_ids": [
+                            99
+                          ],
+                          "id": 1423326,
+                          "title": "Deadpool: From Comics to Screen... to Screen",
+                          "original_language": "fr",
+                          "original_title": "Deadpool: From Comics to Screen... to Screen",
+                          "overview": "",
+                          "popularity": 0.0861,
+                          "poster_path": "/y7d8sYDFYFNP6UHg2pDdyt3vG5g.jpg",
+                          "release_date": "",
+                          "softcore": false,
+                          "video": true,
+                          "vote_average": 0,
+                          "vote_count": 0
+                        },
+                        {
+                          "adult": false,
+                          "backdrop_path": "/aFiMTE6hF5VuZIfgm4msYiHaLnO.jpg",
+                          "genre_ids": [
+                            28
+                          ],
+                          "id": 1578229,
+                          "title": "VERY DEAD-POOL",
+                          "original_language": "fr",
+                          "original_title": "VERY DEAD-POOL",
+                          "overview": "",
+                          "popularity": 0.0168,
+                          "poster_path": "/7lfx8cEMK0ybrx8rpVqAsn2TZvY.jpg",
+                          "release_date": "2025-11-09",
+                          "softcore": false,
+                          "video": true,
+                          "vote_average": 0,
+                          "vote_count": 0
+                        },
+                        {
+                          "adult": false,
+                          "backdrop_path": null,
+                          "genre_ids": [
+                            35
+                          ],
+                          "id": 1595289,
+                          "title": "Deadpool and Korg React",
+                          "original_language": "en",
+                          "original_title": "Deadpool and Korg React",
+                          "overview": "Deadpool and Korg react to the trailer of Free Guy (2021).",
+                          "popularity": 0.1356,
+                          "poster_path": "/iNEK0srTmhwo9CRYzyciAuMl5y0.jpg",
+                          "release_date": "2021-07-13",
+                          "softcore": false,
+                          "video": true,
+                          "vote_average": 7,
+                          "vote_count": 2
+                        },
+                        {
+                          "adult": false,
+                          "backdrop_path": "/j47pXLSYWFY1CJAZrBD7vhwGo0q.jpg",
+                          "genre_ids": [
+                            99
+                          ],
+                          "id": 1386628,
+                          "title": "Marvel Studios Assembled: The Making of Deadpool & Wolverine",
+                          "original_language": "en",
+                          "original_title": "Marvel Studios Assembled: The Making of Deadpool & Wolverine",
+                          "overview": "Hugh Jackman, Ryan Reynolds, and director Shawn Levy sit down and spill the proverbial beans about how \"Deadpool & Wolverine\" was conceived, carried to term, and then birthed.",
+                          "popularity": 1.081,
+                          "poster_path": "/3dQyDFxTY6o3v67ncYCExog6aPH.jpg",
+                          "release_date": "2024-11-11",
+                          "softcore": false,
+                          "video": false,
+                          "vote_average": 6.714,
+                          "vote_count": 22
+                        },
+                        {
+                          "adult": false,
+                          "backdrop_path": null,
+                          "genre_ids": [
+                            878
+                          ],
+                          "id": 1474568,
+                          "title": "Untitled Deadpool/X-Men Teamup Film",
+                          "original_language": "en",
+                          "original_title": "Untitled Deadpool/X-Men Teamup Film",
+                          "overview": "An upcoming film set in the Marvel Cinematic Universe (MCU) based on the Marvel Comics characters. Plot TBA.",
+                          "popularity": 0.277,
+                          "poster_path": null,
+                          "release_date": "",
+                          "softcore": false,
+                          "video": false,
+                          "vote_average": 0,
+                          "vote_count": 0
+                        }
+                      ],
+                      "total_pages": 1,
+                      "total_results": 10
+                    }
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "integer",
+                      "description": "The page of results currently being viewed."
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "adult": {
+                            "type": "boolean",
+                            "default": "false",
+                            "description": "Identifies if the movie contains explicit adult content."
+                          },
+                          "backdrop_path": {
+                            "type": "string",
+                            "description": "Returns a partial path that must be appended to the base TMDb URL."
+                          },
+                          "genre_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            },
+                            "description": "Returns an array of genre IDs assigned to the movie. A full list of genre IDs and their corresponding names can be found using the GET /genre/movie/list endpoint. Note the Genre endpoint requires bearer token authorization."
+                          },
+                          "id": {
+                            "type": "integer",
+                            "default": "0"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "original_language": {
+                            "type": "string"
+                          },
+                          "original_title": {
+                            "type": "string"
+                          },
+                          "overview": {
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "type": "number",
+                            "default": "0",
+                            "description": "A long-term popularity score calculated by TMDb based on several metrics."
+                          },
+                          "poster_path": {
+                            "type": "string",
+                            "description": "Returns a partial path that must be appended to the base TMDb URL."
+                          },
+                          "release_date": {
+                            "type": "string"
+                          },
+                          "softcore": {
+                            "type": "boolean",
+                            "description": "Identifies if the movie contains adult content, but is not explicit."
+                          },
+                          "video": {
+                            "type": "boolean",
+                            "default": "true",
+                            "description": "Differentiates types of content that aren't regular movies"
+                          },
+                          "vote_average": {
+                            "type": "number",
+                            "default": "0"
+                          },
+                          "vote_count": {
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "default": "0",
+                      "description": ""
+                    },
+                    "total_results": {
+                      "type": "integer",
+                      "default": "0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status_code": {
+                      "type": "integer",
+                      "example": 7,
+                      "default": 0,
+                      "description": "The TMDb code corresponding to the error."
+                    },
+                    "status_message": {
+                      "type": "string",
+                      "example": "Invalid API key: You must be granted a valid key.",
+                      "description": "The message explaining the errors."
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    }
+                  }
+                },
+                "examples": {
+                  "Unauthorized": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "status_code": 7,
+                      "status_message": "Invalid API key: You must be granted a valid key.",
+                      "success": false
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "The name of the movie to search for"
+          },
+          {
+            "in": "query",
+            "name": "include_adult",
+            "schema": {
+              "type": "boolean",
+              "default": "false"
+            },
+            "description": "Specifies whether to include explicit films in the results"
+          },
+          {
+            "in": "query",
+            "name": "language",
+            "schema": {
+              "type": "string",
+              "default": "en-US"
+            },
+            "description": "Specifies the language to return results in. Uses ISO 639-1 codes."
+          },
+          {
+            "in": "query",
+            "name": "primary_release_year",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The year corresponding to the film's initial release"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "default": "1"
+            },
+            "description": "Specifies the page number of results to return, if applicable"
+          },
+          {
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Allows for filtering by region, which returns corresponding release_date information, if available. Uses ISO 3166-1 codes."
+          },
+          {
+            "in": "query",
+            "name": "year",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Includes all the release dates added to a movie's info, spanning all types of releases"
+          }
+        ],
+        "operationId": "get_search-movie",
+        "summary": "Search for a movie",
+        "x-readme": {
+          "code-samples": [
+            {
+              "code": "curl --request GET \\\n\t\t--url 'https://api.themoviedb.org/3/search/movie?query=deadpool'\n    --header 'Authorization: Bearer <your_access_token>'\n\t\t--header 'accept: application/json'",
+              "language": "shell",
+              "name": ""
+            }
+          ],
+          "samples-languages": [
+            "shell"
+          ]
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {}
+  },
+  "x-readme": {
+    "explorer-enabled": false,
+    "proxy-enabled": true
+  }
+}

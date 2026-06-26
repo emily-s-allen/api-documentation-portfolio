@@ -1,0 +1,239 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "JSONPlaceholder Portfolio Piece"
+  },
+  "servers": [
+    {
+      "url": "https://jsonplaceholder.typicode.com/"
+    }
+  ],
+  "tags": [],
+  "paths": {
+    "/posts": {
+      "post": {
+        "description": "Creates a new post.",
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "default": "",
+                      "description": "The title of the new post"
+                    },
+                    "body": {
+                      "type": "string",
+                      "default": "",
+                      "description": "The content of the new post"
+                    },
+                    "userId": {
+                      "type": "integer",
+                      "default": "",
+                      "description": "The unique ID of the user who created the post"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "default": "",
+                      "description": "The unique ID of the newly created post"
+                    }
+                  }
+                },
+                "examples": {
+                  "Created": {
+                    "summary": "Created",
+                    "value": {
+                      "title": "New Post",
+                      "body": "This is a sample post",
+                      "userId": 1,
+                      "id": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "operationId": "post_posts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "A title for the new post",
+                    "default": ""
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Content to include in the body of the post",
+                    "default": ""
+                  },
+                  "userId": {
+                    "type": "string",
+                    "description": "The ID of the user who created the post",
+                    "default": ""
+                  }
+                },
+                "required": [
+                  "title",
+                  "body",
+                  "userId"
+                ]
+              },
+              "examples": {}
+            }
+          }
+        },
+        "summary": "Create a Post"
+      },
+      "get": {
+        "description": "Returns a list of all posts.",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "userId": {
+                        "type": "integer",
+                        "default": "",
+                        "description": "The unique ID of the user who created the post"
+                      },
+                      "id": {
+                        "type": "integer",
+                        "default": "",
+                        "description": "The unique ID of the post"
+                      },
+                      "title": {
+                        "type": "string",
+                        "default": "",
+                        "description": "The title of the post"
+                      },
+                      "body": {
+                        "type": "string",
+                        "default": "",
+                        "description": "The content of the post"
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "OK": {
+                    "summary": "OK",
+                    "value": "[\n  {\n    \"userId\": 1,\n    \"id\": 1,\n    \"title\": \"The title of the post\",\n\t\t\"body\": \"The content of the post\"\n  },\n  {\n    \"userId\": 1,\n    \"id\": 2,\n    \"title\": \"The title of the post\",\n    \"body\": \"The content of the post\"\n  },\n]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "operationId": "get_posts",
+        "summary": "Get all Posts"
+      }
+    },
+    "/posts/{postId}/comments": {
+      "get": {
+        "description": "Returns all comments on a specified post",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "postId": {
+                        "type": "integer",
+                        "default": "",
+                        "description": "The unique ID of the post"
+                      },
+                      "id": {
+                        "type": "integer",
+                        "default": "",
+                        "description": "The unique ID of the comment on the post"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "The title for the comment, like a subject line",
+                        "default": ""
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "The email address of the user who commented on the post",
+                        "default": ""
+                      },
+                      "body": {
+                        "type": "string",
+                        "description": "The content of the comment",
+                        "default": ""
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "OK": {
+                    "summary": "OK",
+                    "value": "[\n\t{\n    \"postId\": 1,\n    \"id\": 1,\n    \"name\": \"The title of the comment\",\n\t\t\"email\": \"user@email.com\",\n\t\t\"body\": \"The content of the post\"\n  },\n\t{\n    \"postId\": 1,\n    \"id\": 1,\n    \"name\": \"The title of the comment\",\n\t\t\"email\": \"user_2@email.com\",\n\t\t\"body\": \"The content of the post\"\n  },\n]"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Not Found": {
+                    "summary": "Not Found",
+                    "value": "{}"
+                  }
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "postId",
+            "schema": {
+              "type": "number"
+            },
+            "required": true,
+            "description": "The ID of the post to get comments on"
+          }
+        ],
+        "operationId": "get_posts-postid-comments",
+        "summary": "Get comments on a Post"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {}
+  },
+  "x-readme": {
+    "explorer-enabled": false,
+    "proxy-enabled": true
+  }
+}
